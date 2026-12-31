@@ -45,7 +45,7 @@ Go to GitHub.com → New repository → Name it (e.g., `my-portfolio`)
 ### 2. Upload the files
 
 ```bash
-git clone https://github.com/Iqbolshoh/modern-portfoliyo-website.git
+git clone https://github.com/Iqbolshoh/html-modern-portfolio.git
 cd my-portfolio
 # Copy index.html file here
 git add .
