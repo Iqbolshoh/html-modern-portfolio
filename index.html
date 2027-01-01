@@ -19,7 +19,7 @@
             overflow-x: hidden;
         }
 
-        /* ========== HEADER (ZO'R VERSION) ========== */
+        /* ========== HERO ========== */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -58,7 +58,7 @@
             max-width: 900px;
         }
 
-        /* 3D profil rasm - ENDI RAKETA YO'Q, HAQIQIY RASM UCHUN */
+        /* 3D profile photo */
         .profile-wrapper {
             perspective: 500px;
             margin-bottom: 30px;
@@ -95,7 +95,7 @@
             object-fit: cover;
         }
 
-        /* Agar rasm bo'lmasa, default gradient fon */
+        /* Fallback gradient background when there is no photo */
         .profile-img.no-image {
             background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
             display: flex;
@@ -305,7 +305,7 @@
             font-size: 1rem;
         }
 
-        /* ========== FOOTER - YAXSHILANGAN ========== */
+        /* ========== FOOTER ========== */
         footer {
             background: linear-gradient(135deg, #0f0c29 0%, #1a153a 100%);
             position: relative;
@@ -474,19 +474,19 @@
 </head>
 <body>
 
-    <!-- ========== HEADER ========== -->
+    <!-- ========== HERO ========== -->
     <section class="hero">
         <div class="hero-content">
             <div class="profile-wrapper">
                 <div class="profile-3d">
                     <div class="profile-img">
-                        <!-- O'Z RASMINGIZNI LINKINI QO'YING -->
+                        <!-- Put the link to your own photo here -->
                         <img src="https://iqbolshoh.uz/images/logos/iqbolshoh-2.png" alt="Profil rasmi">
                         <!-- 
-                            Rasm o'zgartirish:
-                            1. O'zingizning rasm linkini qo'ying (masalan: "images/myphoto.jpg")
-                            2. Yoki "https://randomuser.me/api/portraits/women/68.jpg" ayol uchun
-                            3. Yoki "https://via.placeholder.com/180" placeholder rasm
+                            To change the photo:
+                            1. Use a link to your own image (for example "images/myphoto.jpg")
+                            2. Or any other image URL
+                            3. Or add the "no-image" class to .profile-img for a gradient fallback
                         -->
                     </div>
                 </div>
@@ -548,7 +548,7 @@
         </div>
     </div>
 
-    <!-- ========== FOOTER - YANGI, ZO'R ========== -->
+    <!-- ========== FOOTER ========== -->
     <footer>
         <div class="footer-content">
             <div class="footer-grid">
@@ -599,11 +599,11 @@
         </div>
     </footer>
 
-    <!-- Back to Top tugmasi -->
+    <!-- Back to top button -->
     <button class="back-to-top" id="backToTop">⬆️</button>
 
     <script>
-        // Yozuv mashinkasi effekti
+        // Typewriter effect
         const words = ["Dasturçi", "Dizayner", "Kreativ", "Muammo yeçuvçi", "Freelancer"];
         let wordIndex = 0;
         let charIndex = 0;
@@ -662,7 +662,7 @@
         // Current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Back to top tugmasi
+        // Back to top button
         const backToTop = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
             if(window.scrollY > 300) {
