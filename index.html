@@ -11,6 +11,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
@@ -303,6 +307,7 @@
             border-radius: 12px;
             background: rgba(255,255,255,0.9);
             font-size: 1rem;
+            font-family: inherit;
         }
 
         /* ========== FOOTER ========== */
@@ -380,10 +385,20 @@
         }
 
         .social-link:nth-child(1):hover { background: #E1306C; box-shadow: 0 5px 20px #E1306C; }
-        .social-link:nth-child(2):hover { background: #1877F2; box-shadow: 0 5px 20px #1877F2; }
-        .social-link:nth-child(3):hover { background: #1DA1F2; box-shadow: 0 5px 20px #1DA1F2; }
+        .social-link:nth-child(2):hover { background: #26A5E4; box-shadow: 0 5px 20px #26A5E4; }
+        .social-link:nth-child(3):hover { background: #000; box-shadow: 0 5px 20px #000; }
         .social-link:nth-child(4):hover { background: #333; box-shadow: 0 5px 20px #333; }
         .social-link:nth-child(5):hover { background: #0077B5; box-shadow: 0 5px 20px #0077B5; }
+        .social-link:nth-child(6):hover { background: #FF0000; box-shadow: 0 5px 20px #FF0000; }
+
+        .footer-section a:not(.social-link) {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .footer-section a:not(.social-link):hover {
+            color: #4ecdc4;
+        }
 
         .newsletter-form {
             display: flex;
@@ -462,6 +477,9 @@
             .footer-grid {
                 gap: 30px;
             }
+            .contact-form {
+                padding: 24px;
+            }
             .back-to-top {
                 bottom: 20px;
                 right: 20px;
@@ -475,7 +493,7 @@
 <body>
 
     <!-- ========== HERO ========== -->
-    <section class="hero">
+    <section class="hero" id="home">
         <div class="hero-content">
             <div class="profile-wrapper">
                 <div class="profile-3d">
@@ -506,14 +524,14 @@
             </p>
             
             <div class="btn-group">
-                <button class="btn-glow btn-primary" onclick="alert('Loyihalarim tez kunda! 🚀')">Loyihalarim</button>
+                <button class="btn-glow btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Loyihalarim</button>
                 <button class="btn-glow btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Aloqa</button>
             </div>
         </div>
         
-        <div class="scroll-down" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        <a href="#about" class="scroll-down" aria-label="Pastga">
             <span></span>
-        </div>
+        </a>
     </section>
 
     <!-- ========== MAIN CONTENT ========== -->
@@ -524,10 +542,10 @@
                 <p>3+ yil tajriba, 30+ loyiha. Frontend va dizayn sohasida zamonaviy yeçimlar. Har bir loyiha uçun kreativ va foydalanuvçi uçun qulay interfeys yarataman.</p>
                 <button class="btn-glow btn-outline" style="margin-top:15px; padding:8px 20px;" onclick="alert('Tajribam haqida batafsil yozdim 📄')">Köproq</button>
             </div>
-            <div class="card">
+            <div class="card" id="projects">
                 <h3>💼 Asosiy loyihalar</h3>
                 <p>✨ E-commerce platforma<br>✨ Kafe uçun interaktiv menyu<br>✨ Real-time çat ilovasi<br>✨ Portfolio generator</p>
-                <button class="btn-glow btn-outline" style="margin-top:15px; padding:8px 20px;" onclick="alert('GitHub profilimga taşrif buyuring 🐙')">GitHub'da köriş</button>
+                <a class="btn-glow btn-outline" style="margin-top:15px; padding:8px 20px;" href="https://github.com/iqbolshoh?tab=repositories" target="_blank" rel="noopener">GitHub'da köriş</a>
             </div>
             <div class="card">
                 <h3>⚙️ Texnologiyalar</h3>
@@ -541,7 +559,7 @@
             <form id="contactForm">
                 <input type="text" id="name" placeholder="Ismingiz" required>
                 <input type="email" id="email" placeholder="Email manzilingiz" required>
-                <textarea id="message" rows="4" placeholder="Xabaringiz..."></textarea>
+                <textarea id="message" rows="4" placeholder="Xabaringiz..." required></textarea>
                 <button type="submit" class="btn-glow btn-primary" style="width:100%; margin-top:15px;">Yuboriş ✨</button>
             </form>
             <p id="formMessage" style="margin-top: 15px; text-align:center;"></p>
@@ -558,35 +576,36 @@
                     <p>⭐ 30+ muvaffaqiyatli loyiha</p>
                     <p>🌍 Global mijozlar bilan işlayman</p>
                     <div class="social-links">
-                        <a href="#" class="social-link">📷</a>
-                        <a href="#" class="social-link">📘</a>
-                        <a href="#" class="social-link">🐦</a>
-                        <a href="#" class="social-link">🐙</a>
-                        <a href="#" class="social-link">💼</a>
+                        <a href="https://instagram.com/iqbolshoh.dev" class="social-link" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">📷</a>
+                        <a href="https://t.me/+998997799333" class="social-link" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">✈️</a>
+                        <a href="https://x.com/iqbolshoh_dev" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">𝕏</a>
+                        <a href="https://github.com/iqbolshoh" class="social-link" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">🐙</a>
+                        <a href="https://linkedin.com/in/iqbolshoh" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">💼</a>
+                        <a href="https://www.youtube.com/@iqbolshoh_dev" class="social-link" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">▶️</a>
                     </div>
                 </div>
                 
                 <div class="footer-section">
                     <h3>Tez havolalar</h3>
-                    <p>🏠 Boş sahifa</p>
-                    <p>📁 Loyihalar</p>
-                    <p>📞 Aloqa</p>
-                    <p>📄 Blog</p>
+                    <p><a href="#home">🏠 Boş sahifa</a></p>
+                    <p><a href="#projects">📁 Loyihalar</a></p>
+                    <p><a href="#contact">📞 Aloqa</a></p>
+                    <p><a href="https://github.com/iqbolshoh" target="_blank" rel="noopener">🐙 GitHub</a></p>
                 </div>
                 
                 <div class="footer-section">
                     <h3>Kontakt</h3>
-                    <p>📧 jamshid@example.com</p>
-                    <p>📞 +998 90 123 45 67</p>
-                    <p>📍 Toşkent, Özbekiston</p>
-                    <p>⏰ Duşanba - Şanba: 9:00 - 18:00</p>
+                    <p><a href="mailto:iilhomjonov777@gmail.com">📧 iilhomjonov777@gmail.com</a></p>
+                    <p><a href="tel:+998997799333">📞 +998 99 779 93 33</a></p>
+                    <p><a href="https://t.me/+998997799333" target="_blank" rel="noopener">✈️ Telegram</a></p>
+                    <p>📍 Samarqand, Özbekiston</p>
                 </div>
                 
                 <div class="footer-section">
                     <h3>Yangiliklar</h3>
                     <p>Eng sönggi yangiliklardan xabardor böling</p>
                     <form class="newsletter-form" id="newsletterForm">
-                        <input type="email" placeholder="Email manzilingiz" required>
+                        <input type="email" placeholder="Email manzilingiz" aria-label="Email manzilingiz" required>
                         <button type="submit">Obuna</button>
                     </form>
                 </div>
@@ -600,7 +619,7 @@
     </footer>
 
     <!-- Back to top button -->
-    <button class="back-to-top" id="backToTop">⬆️</button>
+    <button class="back-to-top" id="backToTop" aria-label="Yuqoriga">⬆️</button>
 
     <script>
         // Typewriter effect
@@ -636,16 +655,19 @@
         // Contact form
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            
-            if(name && email) {
-                document.getElementById('formMessage').innerHTML = `✅ Rahmat ${name}! Xabaringiz qabul qilindi. Tez orada javob beraman.`;
-                document.getElementById('formMessage').style.color = "#4ecdc4";
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const formMessage = document.getElementById('formMessage');
+
+            // textContent, not innerHTML: the name is user input
+            if(name && email && message) {
+                formMessage.textContent = `✅ Rahmat ${name}! Xabaringiz qabul qilindi. Tez orada javob beraman.`;
+                formMessage.style.color = "#4ecdc4";
                 this.reset();
             } else {
-                document.getElementById('formMessage').innerHTML = "❌ Iltimos, ism va emailni töldiring.";
-                document.getElementById('formMessage').style.color = "#ff6b6b";
+                formMessage.textContent = "❌ Iltimos, ism, email va xabarni töldiring.";
+                formMessage.style.color = "#ff6b6b";
             }
         });
 
